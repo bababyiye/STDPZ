@@ -21,7 +21,7 @@ Project: memory-cards-game v0.0.0
 | Python-2.0 | 1 |
 
 **Total packages:** 480  
-**Compatible with MIT project:** ✅ YES
+**Compatible with MIT project:**  YES
 
 ---
 
@@ -73,9 +73,9 @@ Project: memory-cards-game v0.0.0
 
 All dependencies use **permissive licenses** (MIT, ISC, BSD, Apache-2.0) that are fully compatible with this project's MIT license.
 
-❌ No copyleft (GPL/LGPL/AGPL) dependencies found.  
-❌ No proprietary licenses found.  
-✅ Safe to use, distribute, and modify.
+ No copyleft (GPL/LGPL/AGPL) dependencies found.  
+ No proprietary licenses found.  
+ Safe to use, distribute, and modify.
 
 ---
 

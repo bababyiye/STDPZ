@@ -99,6 +99,11 @@ npm run storybook
 
 Також доступна згенерована JSDoc документація в папці `docs/`.
 
+## Відео
+- **Storybook:** https://youtu.be/d3lHOytoyWM
+- **JSDoc Documentation:** https://youtu.be/z6eBpdmhWxQ
+
+
 ## Ліцензія
 
 Цей проєкт розповсюджується під ліцензією **MIT**. Детальніше — у файлі [LICENSE](./LICENSE).

@@ -19,7 +19,7 @@ export default {
     argTypes: {
         cards: {
             control: 'object',
-            description: 'Масив об'єктів карток з полями: id, face, isFlipped, isMatched',
+            description: 'Масив обєктів карток з полями: id, face, isFlipped, isMatched',
         },
         onCardClick: {
             action: 'card clicked',
