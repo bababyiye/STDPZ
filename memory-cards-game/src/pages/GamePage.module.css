@@ -1,0 +1,19 @@
+.movesCounter {
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: #f4a261;
+}
+.quitContainer {
+    margin-top: 30px;
+    border-top: 1px solid rgba(244, 162, 97, 0.4);
+    padding-top: 20px;
+}
+.statsContainer {
+    display: flex;
+    justify-content: space-around;
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: #f4a261;
+}

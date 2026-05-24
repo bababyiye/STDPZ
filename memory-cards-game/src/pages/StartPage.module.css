@@ -1,0 +1,32 @@
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.field label {
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.field select {
+    padding: 8px;
+    border-radius: 5px;
+    border: 2px solid #f4a261;
+    background-color: #264653;
+    color: #e9c46a;
+    font-size: 1rem;
+}
+
+.error {
+    color: #e76f51;
+    font-size: 0.9rem;
+    margin-top: 5px;
+}

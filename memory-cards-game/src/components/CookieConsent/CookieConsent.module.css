@@ -1,0 +1,218 @@
+.overlay {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 9999;
+    padding: 16px;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.banner {
+    background: #1a1a2e;
+    border: 1px solid #4a4a7a;
+    border-radius: 16px;
+    padding: 24px;
+    max-width: 720px;
+    width: 100%;
+    color: #e8e8f0;
+    box-shadow: 0 -8px 40px rgba(0, 0, 0, 0.4);
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.icon {
+    font-size: 24px;
+}
+
+.title {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.description {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: #b0b0c8;
+    margin: 0 0 12px 0;
+}
+
+.detailsToggle {
+    background: none;
+    border: none;
+    color: #7b8cde;
+    font-size: 0.85rem;
+    cursor: pointer;
+    padding: 0;
+    margin-bottom: 12px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: color 0.2s;
+}
+
+.detailsToggle:hover {
+    color: #a0aeff;
+}
+
+.details {
+    background: #0f0f1e;
+    border: 1px solid #2e2e4e;
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 16px;
+    animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.cookieRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid #2e2e4e;
+}
+
+.cookieRow:last-of-type {
+    border-bottom: none;
+}
+
+.cookieInfo p {
+    margin: 4px 0 0 0;
+    font-size: 0.82rem;
+    color: #9090b0;
+    line-height: 1.5;
+}
+
+.cookieInfo code {
+    background: #1e1e3a;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.8rem;
+    color: #7b8cde;
+}
+
+.badge {
+    flex-shrink: 0;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+}
+
+.badgeRequired {
+    background: #1e3a2a;
+    color: #4ecca3;
+    border: 1px solid #2e5a40;
+}
+
+.badgeOptional {
+    background: #2a2a1e;
+    color: #d4af37;
+    border: 1px solid #5a5a2e;
+}
+
+.gdprNote {
+    font-size: 0.8rem;
+    color: #7070a0;
+    margin: 12px 0 0 0;
+}
+
+.gdprNote a {
+    color: #7b8cde;
+    text-decoration: underline;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+.btnDecline,
+.btnNecessary,
+.btnAccept {
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: none;
+}
+
+.btnDecline {
+    background: transparent;
+    border: 1px solid #4a4a7a;
+    color: #8080a0;
+}
+
+.btnDecline:hover {
+    border-color: #7070a0;
+    color: #b0b0c8;
+}
+
+.btnNecessary {
+    background: #1e2040;
+    border: 1px solid #4a4a7a;
+    color: #b0b0d8;
+}
+
+.btnNecessary:hover {
+    background: #2a2a5a;
+    color: #ffffff;
+}
+
+.btnAccept {
+    background: linear-gradient(135deg, #4a6cf7, #7b4af7);
+    color: #ffffff;
+}
+
+.btnAccept:hover {
+    background: linear-gradient(135deg, #5a7cff, #8b5aff);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(74, 108, 247, 0.4);
+}
+
+@media (max-width: 480px) {
+    .actions {
+        flex-direction: column;
+    }
+
+    .btnDecline,
+    .btnNecessary,
+    .btnAccept {
+        width: 100%;
+        text-align: center;
+    }
+}

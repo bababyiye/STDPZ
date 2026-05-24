@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Memory Cards Game — Документація</title>
+<style>
+  :root {
+    --bg: #0f0f1e;
+    --bg2: #1a1a2e;
+    --bg3: #16213e;
+    --border: #2e2e5e;
+    --accent: #4a6cf7;
+    --accent2: #7b4af7;
+    --text: #e0e0f0;
+    --muted: #8888aa;
+    --green: #4ecca3;
+    --yellow: #e9c46a;
+    --code-bg: #0d0d1a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, sans-serif; display: flex; min-height: 100vh; }
+
+  /* Sidebar */
+  nav { width: 260px; min-width: 260px; background: var(--bg2); border-right: 1px solid var(--border); padding: 24px 0; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+  nav .logo { padding: 0 20px 20px; border-bottom: 1px solid var(--border); margin-bottom: 16px; }
+  nav .logo h1 { font-size: 1rem; font-weight: 700; color: #fff; }
+  nav .logo p { font-size: 0.75rem; color: var(--muted); margin-top: 4px; }
+  nav h3 { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--muted); padding: 8px 20px 4px; }
+  nav a { display: block; padding: 7px 20px; font-size: 0.88rem; color: var(--muted); text-decoration: none; border-left: 3px solid transparent; transition: all 0.2s; }
+  nav a:hover, nav a.active { color: var(--text); border-left-color: var(--accent); background: rgba(74,108,247,0.08); }
+
+  /* Main */
+  main { flex: 1; padding: 40px 48px; max-width: 900px; }
+  section { margin-bottom: 56px; scroll-margin-top: 24px; }
+  h2 { font-size: 1.5rem; font-weight: 700; color: #fff; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+  h3 { font-size: 1.05rem; font-weight: 600; color: var(--yellow); margin: 24px 0 10px; }
+  h4 { font-size: 0.9rem; font-weight: 600; color: var(--green); margin: 16px 0 8px; }
+  p { line-height: 1.7; color: #b0b0cc; margin-bottom: 10px; font-size: 0.92rem; }
+
+  .badge { display: inline-block; font-size: 0.72rem; font-weight: 600; padding: 2px 10px; border-radius: 20px; margin-left: 8px; vertical-align: middle; }
+  .badge-component { background: #1a2a4a; color: #7b9cf7; border: 1px solid #2a3a6a; }
+  .badge-hook { background: #1a3a2a; color: #4ecca3; border: 1px solid #2a5a3a; }
+  .badge-util { background: #3a2a1a; color: #e9c46a; border: 1px solid #5a3a1a; }
+
+  code { background: var(--code-bg); border: 1px solid var(--border); border-radius: 5px; padding: 2px 8px; font-family: 'Courier New', monospace; font-size: 0.83rem; color: #a0c4ff; }
+  pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 10px; padding: 20px; overflow-x: auto; margin: 12px 0; }
+  pre code { background: none; border: none; padding: 0; font-size: 0.85rem; color: #c8d8ff; line-height: 1.6; }
+
+  .prop-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.86rem; }
+  .prop-table th { text-align: left; padding: 8px 12px; background: var(--bg3); color: var(--muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid var(--border); }
+  .prop-table td { padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .prop-table tr:last-child td { border-bottom: none; }
+  .prop-table .required { color: #ff6b6b; font-size: 0.75rem; }
+  .prop-table .optional { color: var(--muted); font-size: 0.75rem; }
+  .prop-table .type { color: #a0c4ff; font-family: monospace; }
+
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; margin: 16px 0; }
+  .card { background: var(--bg2); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+  .card .card-title { font-weight: 600; color: #fff; margin-bottom: 6px; }
+  .card p { font-size: 0.82rem; margin: 0; }
+
+  .module-header { background: var(--bg3); border: 1px solid var(--border); border-radius: 12px; padding: 20px 24px; margin-bottom: 20px; }
+  .module-header .module-name { font-size: 1.2rem; font-weight: 700; color: #fff; }
+  .module-header .module-path { font-size: 0.8rem; color: var(--muted); margin-top: 4px; font-family: monospace; }
+
+  .example-block { background: var(--bg3); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; padding: 12px 16px; margin: 12px 0; }
+  .example-block .example-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1px; color: var(--accent); margin-bottom: 8px; font-weight: 600; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">
+    <h1>🃏 Memory Cards Game</h1>
+    <p>JSDoc Documentation v1.0.0</p>
+  </div>
+  <h3>Загальне</h3>
+  <a href="#overview" class="active">Огляд проєкту</a>
+  <a href="#modules">Модулі</a>
+  <h3>Компоненти</h3>
+  <a href="#card">Card</a>
+  <a href="#board">Board</a>
+  <a href="#modal">Modal</a>
+  <a href="#cookie">CookieConsent</a>
+  <h3>Хуки</h3>
+  <a href="#useGameSettings">useGameSettings</a>
+  <a href="#useMemoryGame">useMemoryGame</a>
+  <h3>Store</h3>
+  <a href="#store">useGameStore</a>
+  <h3>Утиліти</h3>
+  <a href="#cardUtils">cardUtils</a>
+  <a href="#validationSchemas">validationSchemas</a>
+  <h3>Сторінки</h3>
+  <a href="#pages">Pages</a>
+</nav>
+
+<main>
+
+  <!-- OVERVIEW -->
+  <section id="overview">
+    <h2>Огляд проєкту</h2>
+    <p>
+      <strong>Memory Cards Game</strong> — гра на запам'ятовування карток, побудована на React 19 + Vite + Zustand.
+      Гравець відкриває картки по дві і намагається знайти всі пари за мінімальну кількість ходів.
+    </p>
+    <div class="card-grid">
+      <div class="card"><div class="card-title">⚛️ React 19</div><p>UI-бібліотека з хуками та порталами</p></div>
+      <div class="card"><div class="card-title">⚡ Vite 7</div><p>Збірник з HMR і швидким dev-сервером</p></div>
+      <div class="card"><div class="card-title">🐻 Zustand 5</div><p>Легкий стейт-менеджер з persist</p></div>
+      <div class="card"><div class="card-title">🛣️ React Router 7</div><p>Клієнтська маршрутизація</p></div>
+    </div>
+
+    <h3>Структура застосунку</h3>
+    <pre><code>src/
+├── App.jsx                  # Root компонент
+├── router.jsx               # Маршрути
+├── main.jsx                 # Точка входу
+├── components/
+│   ├── Card/                # Картка гри
+│   ├── Board/               # Ігрове поле
+│   ├── CookieConsent/       # GDPR банер
+│   └── UI/Modal/            # Модальне вікно
+├── hooks/
+│   ├── useGameSettings.js   # Хук налаштувань
+│   └── useMemoryGame.js     # Хук ігрової логіки
+├── pages/
+│   ├── StartPage.jsx
+│   ├── GamePage.jsx
+│   └── ResultsPage.jsx
+├── store/                   # Zustand slices
+└── utils/                   # Допоміжні функції</code></pre>
+  </section>
+
+  <!-- MODULES -->
+  <section id="modules">
+    <h2>Модулі</h2>
+    <div class="card-grid">
+      <div class="card"><div class="card-title">Card <span class="badge badge-component">component</span></div><p>Одна картка з 3D flip анімацією</p></div>
+      <div class="card"><div class="card-title">Board <span class="badge badge-component">component</span></div><p>CSS Grid сітка карток</p></div>
+      <div class="card"><div class="card-title">Modal <span class="badge badge-component">component</span></div><p>Portal-based модальне вікно</p></div>
+      <div class="card"><div class="card-title">CookieConsent <span class="badge badge-component">component</span></div><p>GDPR cookie банер</p></div>
+      <div class="card"><div class="card-title">useGameSettings <span class="badge badge-hook">hook</span></div><p>localStorage налаштування</p></div>
+      <div class="card"><div class="card-title">cardUtils <span class="badge badge-util">util</span></div><p>Генерація та перемішування карток</p></div>
+    </div>
+  </section>
+
+  <!-- CARD -->
+  <section id="card">
+    <h2>Card <span class="badge badge-component">component</span></h2>
+    <div class="module-header">
+      <div class="module-name">Card</div>
+      <div class="module-path">src/components/Card/Card.jsx</div>
+    </div>
+    <p>Базовий компонент окремої картки гри. Відображає задню або лицьову сторону залежно від стану. Реалізує 3D CSS flip анімацію через <code>rotateY(180deg)</code>.</p>
+
+    <h3>Props</h3>
+    <table class="prop-table">
+      <thead><tr><th>Prop</th><th>Тип</th><th>Обов'язковий</th><th>Опис</th></tr></thead>
+      <tbody>
+        <tr><td><code>face</code></td><td class="type">string | ReactNode</td><td class="required">✓ так</td><td>Вміст лицьової сторони (емодзі або текст)</td></tr>
+        <tr><td><code>isFlipped</code></td><td class="type">boolean</td><td class="required">✓ так</td><td>Якщо <code>true</code> — картка перевернута, видно лицьову сторону</td></tr>
+        <tr><td><code>isMatched</code></td><td class="type">boolean</td><td class="required">✓ так</td><td>Якщо <code>true</code> — картка знайдена в парі (напівпрозора, підсвічена)</td></tr>
+        <tr><td><code>onClick</code></td><td class="type">() => void</td><td class="optional">— ні</td><td>Обробник кліку. Не викликається якщо картка вже відкрита або знайдена</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Стани</h3>
+    <div class="card-grid">
+      <div class="card"><div class="card-title">Закрита</div><p><code>isFlipped: false</code> — показує <code>?</code></p></div>
+      <div class="card"><div class="card-title">Перевернута</div><p><code>isFlipped: true</code> — показує <code>face</code></p></div>
+      <div class="card"><div class="card-title">Знайдена</div><p><code>isMatched: true</code> — fade + glow</p></div>
+    </div>
+
+    <h3>Приклад використання</h3>
+    <div class="example-block">
+      <div class="example-label">Приклад</div>
+<pre><code>&lt;Card
+  face="🐶"
+  isFlipped={false}
+  isMatched={false}
+  onClick={() => handleCardClick(index)}
+/&gt;</code></pre>
+    </div>
+  </section>
+
+  <!-- BOARD -->
+  <section id="board">
+    <h2>Board <span class="badge badge-component">component</span></h2>
+    <div class="module-header">
+      <div class="module-name">Board</div>
+      <div class="module-path">src/components/Board/Board.jsx</div>
+    </div>
+    <p>Комплексний компонент ігрового поля. Відображає сітку з <code>Card</code> компонентів через CSS Grid. Автоматично адаптує кількість колонок залежно від кількості карток.</p>
+
+    <h3>Адаптивна сітка</h3>
+    <table class="prop-table">
+      <thead><tr><th>Кількість карток</th><th>Колонок</th><th>Рівень</th></tr></thead>
+      <tbody>
+        <tr><td>12 (6 пар)</td><td>4</td><td>Легкий</td></tr>
+        <tr><td>16 (8 пар)</td><td>4</td><td>Середній</td></tr>
+        <tr><td>20 (10 пар)</td><td>5</td><td>Складний</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Props</h3>
+    <table class="prop-table">
+      <thead><tr><th>Prop</th><th>Тип</th><th>Обов'язковий</th><th>Опис</th></tr></thead>
+      <tbody>
+        <tr><td><code>cards</code></td><td class="type">CardData[]</td><td class="required">✓ так</td><td>Масив об'єктів карток</td></tr>
+        <tr><td><code>onCardClick</code></td><td class="type">(index: number) => void</td><td class="required">✓ так</td><td>Callback при кліку на картку, отримує індекс</td></tr>
+      </tbody>
+    </table>
+
+    <h4>CardData тип</h4>
+    <pre><code>/**
+ * @typedef {Object} CardData
+ * @property {string} id        - Унікальний ідентифікатор
+ * @property {string} face      - Вміст лицьової сторони
+ * @property {boolean} isFlipped - Чи перевернута
+ * @property {boolean} isMatched - Чи знайдена пара
+ */</code></pre>
+
+    <h3>Приклад використання</h3>
+    <div class="example-block">
+      <div class="example-label">Приклад</div>
+<pre><code>const cards = [
+  { id: '1', face: '🐶', isFlipped: false, isMatched: false },
+  { id: '2', face: '🐱', isFlipped: true,  isMatched: false },
+];
+
+&lt;Board
+  cards={cards}
+  onCardClick={(index) => handleCardClick(index)}
+/&gt;</code></pre>
+    </div>
+  </section>
+
+  <!-- MODAL -->
+  <section id="modal">
+    <h2>Modal <span class="badge badge-component">component</span></h2>
+    <div class="module-header">
+      <div class="module-name">Modal</div>
+      <div class="module-path">src/components/UI/Modal/Modal.jsx</div>
+    </div>
+    <p>Модальне вікно на основі React Portal. Рендериться в <code>#modal-root</code> поза основним деревом компонентів. Відображає overlay і контейнер для контенту.</p>
+
+    <h3>Props</h3>
+    <table class="prop-table">
+      <thead><tr><th>Prop</th><th>Тип</th><th>Опис</th></tr></thead>
+      <tbody>
+        <tr><td><code>isOpen</code></td><td class="type">boolean</td><td>Якщо <code>false</code> — компонент повертає <code>null</code></td></tr>
+        <tr><td><code>children</code></td><td class="type">ReactNode</td><td>Вміст модального вікна</td></tr>
+      </tbody>
+    </table>
+
+    <div class="example-block">
+      <div class="example-label">Приклад</div>
+<pre><code>&lt;Modal isOpen={isGameOver}&gt;
+  &lt;h2&gt;Гру завершено!&lt;/h2&gt;
+  &lt;button onClick={restart}&gt;Грати знову&lt;/button&gt;
+&lt;/Modal&gt;</code></pre>
+    </div>
+  </section>
+
+  <!-- COOKIE -->
+  <section id="cookie">
+    <h2>CookieConsent <span class="badge badge-component">component</span></h2>
+    <div class="module-header">
+      <div class="module-name">CookieConsent</div>
+      <div class="module-path">src/components/CookieConsent/CookieConsent.jsx</div>
+    </div>
+    <p>GDPR-сумісний cookie банер. Відображається при першому відвідуванні або якщо версія згоди застаріла. Зберігає вибір користувача у <code>localStorage</code> під ключем <code>cookie-consent</code>.</p>
+
+    <h3>Типи cookies</h3>
+    <table class="prop-table">
+      <thead><tr><th>Тип</th><th>Ключ</th><th>Обов'язкові</th></tr></thead>
+      <tbody>
+        <tr><td>Функціональні</td><td><code>memory-game-storage</code></td><td class="required">✓ завжди</td></tr>
+        <tr><td>Preferences</td><td><code>cookie-consent</code></td><td class="required">✓ завжди</td></tr>
+        <tr><td>Аналітичні</td><td>—</td><td class="optional">— опціонально</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Збережений об'єкт згоди</h3>
+    <pre><code>{
+  version:    "1.0",          // версія для інвалідації
+  timestamp:  "2025-12-15T...", // ISO дата
+  functional: true,           // обов'язкові
+  analytics:  false           // аналітика (вибір юзера)
+}</code></pre>
+
+    <p>Компонент не приймає props — він самостійний і підключається один раз в <code>App.jsx</code>.</p>
+  </section>
+
+  <!-- HOOKS -->
+  <section id="useGameSettings">
+    <h2>useGameSettings <span class="badge badge-hook">hook</span></h2>
+    <div class="module-header">
+      <div class="module-name">useGameSettings</div>
+      <div class="module-path">src/hooks/useGameSettings.js</div>
+    </div>
+    <p>Хук для роботи з налаштуваннями гри через <code>localStorage</code>. Зберігає і відновлює <code>pairsCount</code> між сесіями.</p>
+
+    <h3>Повертає</h3>
+    <pre><code>const [settings, setSettings] = useGameSettings();
+// settings: { pairsCount: 6 }
+// setSettings: React.Dispatch</code></pre>
+
+    <h3>Дефолтні налаштування</h3>
+    <pre><code>const defaultSettings = {
+  pairsCount: 6,
+};</code></pre>
+  </section>
+
+  <!-- STORE -->
+  <section id="store">
+    <h2>useGameStore <span class="badge badge-hook">store</span></h2>
+    <div class="module-header">
+      <div class="module-name">useGameStore</div>
+      <div class="module-path">src/store/useGameStore.js</div>
+    </div>
+    <p>Zustand store з persist middleware. Об'єднує три слайси: <code>settings</code>, <code>game</code>, <code>results</code>. Persists тільки <code>settings</code> і <code>results</code>.</p>
+
+    <h3>Доступні поля та методи</h3>
+    <pre><code>const {
+  // Settings slice
+  settings,           // { playerName, pairsCount }
+  updateSettings,
+
+  // Game slice
+  cards,              // CardData[]
+  moves,              // number
+  isGameOver,
+  startGame,          // (settings) => void
+  flipCard,           // (index) => void
+
+  // Results slice
+  results,            // Result[]
+  saveResult,
+} = useGameStore();</code></pre>
+  </section>
+
+  <!-- UTILS -->
+  <section id="cardUtils">
+    <h2>cardUtils <span class="badge badge-util">util</span></h2>
+    <div class="module-header">
+      <div class="module-name">cardUtils</div>
+      <div class="module-path">src/utils/cardUtils.js</div>
+    </div>
+    <p>Утиліти для генерації та перемішування карток.</p>
+    <h4>generateCards(pairsCount)</h4>
+    <p>Генерує масив пар карток з емодзі. Повертає перемішаний масив <code>CardData[]</code>.</p>
+    <pre><code>const cards = generateCards(6);
+// → [{ id, face, isFlipped: false, isMatched: false }, ...]</code></pre>
+  </section>
+
+  <section id="validationSchemas">
+    <h2>validationSchemas <span class="badge badge-util">util</span></h2>
+    <div class="module-header">
+      <div class="module-name">validationSchemas</div>
+      <div class="module-path">src/utils/validationSchemas.js</div>
+    </div>
+    <p>Yup схеми валідації для форм. Використовується з <code>react-hook-form</code> через <code>@hookform/resolvers/yup</code>.</p>
+  </section>
+
+  <!-- PAGES -->
+  <section id="pages">
+    <h2>Сторінки</h2>
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-title">StartPage</div>
+        <p>Форма налаштувань гри: ім'я гравця, кількість пар. Навігація на <code>/game</code>.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">GamePage</div>
+        <p>Основна ігрова сторінка з <code>Board</code> і таймером ходів.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">ResultsPage</div>
+        <p>Таблиця результатів з кращими часами та кількістю ходів.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  // Highlight active nav link on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const links = document.querySelectorAll('nav a');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(l => l.classList.remove('active'));
+        const active = document.querySelector(`nav a[href="#${e.target.id}"]`);
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { threshold: 0.3 });
+  sections.forEach(s => observer.observe(s));
+
+  links.forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      document.querySelector(link.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+</body>
+</html>
